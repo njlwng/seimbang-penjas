@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seimbang – Media Belajar Penjas</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E8F1EE;--card:#fff;--ink:#10302C;--mute:#4D6B66;--line:#C5D8D3;--acc:#C8E86B;--acc-ink:#10302C;--warn:#E8912D;--ok:#1E8E5A;--bad:#C93B3B;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1F1D;--card:#17302C;--ink:#E8F4F0;--mute:#9DBDB6;--line:#2A4742;--acc:#C8E86B;--acc-ink:#10302C}}
+:root[data-theme="dark"]{--bg:#0F1F1D;--card:#17302C;--ink:#E8F4F0;--mute:#9DBDB6;--line:#2A4742}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Lexend,system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:2rem;line-height:1.1;margin:8px 0 6px;font-weight:700}
+h2{font-size:1.2rem;margin:0 0 8px}h3{font-size:1rem;margin:0 0 4px}
+p{margin:0 0 10px}.mute{color:var(--mute);font-size:.9rem}
+.court{border:2px solid var(--ink);border-radius:14px;padding:16px;position:relative;margin-bottom:16px;background:var(--card)}
+.court::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid var(--line)}
+.court>*{position:relative;z-index:1}
+.tabs{display:flex;gap:6px;margin:14px 0;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0;z-index:5}
+.tabs button{flex:1;padding:10px 4px;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;font:inherit;font-weight:500;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.tag{font-size:.78rem;padding:2px 10px;border-radius:999px;border:1.5px solid var(--ink);white-space:nowrap}
+.tag.Mudah{background:var(--acc);color:var(--acc-ink)}.tag.Sedang{background:var(--warn);color:#10302C}.tag.Sulit{background:var(--bad);color:#fff;border-color:var(--bad)}
+.pose{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;display:block}
+.pose:hover{border-color:var(--ink)}
+ol,ul{padding-left:20px;margin:6px 0 10px}li{margin-bottom:4px}
+.btn{font:inherit;font-weight:700;border:2px solid var(--ink);background:var(--acc);color:var(--acc-ink);padding:12px 22px;border-radius:999px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.timer{text-align:center;padding:8px 0}
+.ring{width:190px;height:190px;display:block;margin:0 auto 6px}
+.ring text{font:700 46px Lexend,system-ui,sans-serif;fill:var(--ink)}
+.ring .t{stroke:var(--line)}.ring .p{stroke:var(--ok);transition:stroke-dashoffset 1s linear}
+.phase{font-weight:700;min-height:1.6em}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--card))}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.safe{border-left:5px solid var(--warn);border-radius:0 12px 12px 0}
+.hide{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="court">
+  <p class="mute" style="margin:0">Media belajar Pendidikan Jasmani</p>
+  <h1>Seimbang</h1>
+  <p style="margin:0">Pelajari keseimbangan tubuh, lalu latih dengan pose dan penghitung waktu.</p>
+</div>
+
+<div class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-t="belajar">Belajar</button>
+  <button role="tab" aria-selected="false" data-t="latihan">Latihan</button>
+  <button role="tab" aria-selected="false" data-t="kuis">Kuis</button>
+</div>
+
+<section id="belajar">
+  <div class="card"><h2>Apa itu keseimbangan?</h2>
+    <p>Keseimbangan adalah kemampuan menjaga tubuh tetap stabil, baik saat diam maupun bergerak. Kamu memakainya saat berdiri di satu kaki, berjalan di balok titian, dan mendarat setelah melompat.</p></div>
+  <div class="card"><h2>Dua jenis keseimbangan</h2>
+    <h3>Keseimbangan statis</h3><p>Menjaga stabilitas saat tubuh diam. Contoh: berdiri satu kaki, pose bangau.</p>
+    <h3>Keseimbangan dinamis</h3><p>Menjaga stabilitas saat tubuh bergerak. Contoh: berjalan di garis lurus, mendarat setelah lompat.</p></div>
+  <div class="card"><h2>Tiga kunci tubuh stabil</h2>
+    <ul><li><b>Bidang tumpu:</b> semakin lebar tumpuan kaki, semakin stabil.</li>
+    <li><b>Pusat gravitasi:</b> semakin rendah dan dekat tubuh ke tengah tumpuan, semakin stabil.</li>
+    <li><b>Titik fokus:</b> pandang satu titik tetap di depan, jangan menunduk ke kaki.</li></ul></div>
+  <div class="card safe"><h2>Aman saat berlatih</h2>
+    <ul><li>Lakukan di lantai datar dan tidak licin.</li><li>Jauhkan benda tajam atau keras di sekitar.</li><li>Pose sulit dilakukan dekat dinding atau didampingi teman.</li><li>Berhenti jika pusing atau nyeri.</li></ul></div>
+  <button class="btn" data-go="latihan">Mulai latihan</button>
+</section>
+
+<section id="latihan" class="hide">
+  <div id="list"></div>
+  <div id="detail" class="hide"></div>
+</section>
+
+<section id="kuis" class="hide"></section>
+</main>
+
+<script>
+const POSES=[
+{n:"Berdiri dua kaki",lv:"Mudah",s:20,legs:1,st:["Kaki sejajar selebar bahu.","Tangan di pinggang, badan tegak.","Pandang satu titik di depan, tahan."],tip:"Coba lagi dengan mata terpejam bila sudah mudah."},
+{n:"Berdiri satu kaki",lv:"Mudah",s:15,legs:2,st:["Pindahkan berat badan ke satu kaki.","Angkat kaki lain setinggi lutut.","Tangan di pinggang, pandang ke depan."],tip:"Kencangkan perut agar badan tidak goyang."},
+{n:"Jalan tumit–ujung jari",lv:"Mudah",s:20,legs:1,st:["Berdiri di ujung garis lurus.","Letakkan tumit satu kaki tepat di depan ujung jari kaki lain.","Melangkah maju sepanjang garis tanpa keluar."],tip:"Ini latihan keseimbangan dinamis. Timer menghitung lama berjalan."},
+{n:"Pose bangau",lv:"Sedang",s:20,legs:2,st:["Berdiri tegak di satu kaki.","Angkat lutut kaki lain hingga setinggi pinggul.","Kedua tangan di depan dada atau di pinggang."],tip:"Pilih satu titik di depan dan jangan menunduk."},
+{n:"Pose pesawat",lv:"Sedang",s:15,legs:2,st:["Berdiri di satu kaki.","Condongkan badan ke depan, kaki lain lurus ke belakang.","Rentangkan kedua tangan ke samping seperti sayap."],tip:"Badan dan kaki belakang membentuk garis lurus."},
+{n:"Satu kaki, mata terpejam",lv:"Sulit",s:10,legs:2,st:["Berdiri dekat dinding atau didampingi teman.","Angkat satu kaki dan pejamkan mata.","Tahan dengan tangan di pinggang."],tip:"Tanpa penglihatan, tubuh bergantung pada telinga dalam dan otot kaki."}
+];
+const QUIZ=[
+{q:"Berdiri satu kaki tanpa bergerak termasuk keseimbangan…",o:["Statis","Dinamis","Lokomotor"],a:0,e:"Tubuh diam di tempat, maka statis."},
+{q:"Berjalan di balok titian melatih keseimbangan…",o:["Statis","Dinamis","Kelentukan"],a:1,e:"Tubuh bergerak sambil menjaga stabil, maka dinamis."},
+{q:"Cara membuat tubuh lebih stabil adalah…",o:["Mempersempit tumpuan","Menaikkan pusat gravitasi","Melebarkan bidang tumpu"],a:2,e:"Tumpuan lebih lebar membuat tubuh lebih sulit goyah."},
+{q:"Saat berlatih pose bangau, pandangan sebaiknya…",o:["Ke kaki","Ke satu titik tetap di depan","Ke atas dan bergerak"],a:1,e:"Titik fokus yang diam membantu otak menstabilkan tubuh."},
+{q:"Sebelum latihan keseimbangan, kita perlu…",o:["Memastikan lantai datar dan tidak licin","Memakai kaus kaki di lantai licin","Berlatih di dekat benda keras"],a:0,e:"Permukaan datar dan tidak licin mencegah cedera."}
+];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let best={};try{best=JSON.parse(localStorage.getItem("seimbang-best")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("seimbang-best",JSON.stringify(best))}catch(e){}}
+
+function show(t){
+  ["belajar","latihan","kuis"].forEach(i=>$("#"+i).classList.toggle("hide",i!==t));
+  $$(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));
+  if(t==="latihan")renderList();
+  if(t==="kuis"&&!$("#kuis").innerHTML)startQuiz();
+  window.scrollTo(0,0);
+}
+$$(".tabs button").forEach(b=>b.onclick=()=>show(b.dataset.t));
+$$("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
+
+/* Latihan */
+let tick=null;
+function renderList(){
+  clearInterval(tick);
+  $("#detail").classList.add("hide");$("#list").classList.remove("hide");
+  $("#list").innerHTML='<p class="mute">Pilih pose, baca langkahnya, lalu tekan mulai. Urutkan dari mudah ke sulit.</p>'+
+  POSES.map((p,i)=>`<button class="pose" data-i="${i}"><div class="row"><h3>${p.n}</h3><span class="tag ${p.lv}">${p.lv}</span></div>
+  <div class="mute">${p.s} detik${p.legs==2?" per kaki":""}${best[i]?` · rekor ${best[i]} detik`:""}</div></button>`).join("");
+  $$(".pose").forEach(b=>b.onclick=()=>openPose(+b.dataset.i));
+}
+const C=2*Math.PI*54;
+function openPose(i){
+  const p=POSES[i];let leg=1,left=p.s,state="idle";
+  $("#list").classList.add("hide");const d=$("#detail");d.classList.remove("hide");
+  d.innerHTML=`<button class="btn ghost" id="back" style="margin-bottom:12px">Kembali</button>
+  <div class="card"><div class="row"><h2>${p.n}</h2><span class="tag ${p.lv}">${p.lv}</span></div>
+  <ol>${p.st.map(s=>`<li>${s}</li>`).join("")}</ol><p class="mute">${p.tip}</p></div>
+  <div class="card timer"><svg class="ring" viewBox="0 0 120 120"><circle class="t" cx="60" cy="60" r="54" fill="none" stroke-width="9"/>
+  <circle class="p" id="pr" cx="60" cy="60" r="54" fill="none" stroke-width="9" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="${C}" stroke-dashoffset="0"/>
+  <text x="60" y="76" text-anchor="middle" id="tx">${p.s}</text></svg>
+  <div class="phase" id="ph">${p.legs==2?"Kaki kanan":"Siap?"}</div>
+  <button class="btn" id="go">Mulai</button></div>
+  <div class="card"><b>Catat hasil:</b> <span id="note" class="mute">Selesaikan satu sesi penuh untuk mencatat rekor.</span></div>`;
+  const tx=$("#tx"),pr=$("#pr"),ph=$("#ph"),go=$("#go");
+  function draw(){tx.textContent=left;pr.style.strokeDashoffset=C*(1-left/p.s)}
+  function run(){
+    state="run";go.textContent="Berhenti";clearInterval(tick);
+    tick=setInterval(()=>{left--;draw();
+      if(left<=0){clearInterval(tick);
+        if(p.legs==2&&leg==1){leg=2;left=p.s;state="switch";draw();ph.textContent="Ganti kaki. Lanjut kaki kiri";go.textContent="Lanjut";}
+        else{state="done";ph.textContent="Selesai. Kerja bagus!";go.textContent="Ulangi";
+          const prev=best[i]||0;if(p.s>prev){best[i]=p.s;save();$("#note").textContent=`Rekor baru: ${p.s} detik`;}else $("#note").textContent=`Sesi selesai, ${p.s} detik penuh.`;}
+      }},1000);
+    if(state==="run")ph.textContent=p.legs==2?(leg==1?"Kaki kanan. Tahan!":"Kaki kiri. Tahan!"):"Tahan!";
+  }
+  go.onclick=()=>{
+    if(state==="idle"||state==="switch")run();
+    else if(state==="run"){clearInterval(tick);state="idle";left=p.s;leg=1;draw();ph.textContent=p.legs==2?"Kaki kanan":"Siap?";go.textContent="Mulai";}
+    else{leg=1;left=p.s;draw();run();}
+  };
+  $("#back").onclick=renderList;window.scrollTo(0,0);
+}
+
+/* Kuis */
+let qi=0,score=0;
+function startQuiz(){qi=0;score=0;renderQ()}
+function renderQ(){
+  const k=$("#kuis");
+  if(qi>=QUIZ.length){
+    const m=score==QUIZ.length?"Sempurna! Kamu paham keseimbangan.":score>=3?"Bagus. Baca lagi materi untuk yang masih salah.":"Ayo ulangi materi di tab Belajar, lalu coba lagi.";
+    k.innerHTML=`<div class="card"><h2>Skor kamu: ${score} dari ${QUIZ.length}</h2><p>${m}</p><button class="btn" id="re">Ulangi kuis</button></div>`;
+    $("#re").onclick=startQuiz;return;}
+  const q=QUIZ[qi];
+  k.innerHTML=`<div class="bar"><i style="width:${qi/QUIZ.length*100}%"></i></div><div class="card"><p class="mute">Soal ${qi+1} dari ${QUIZ.length}</p><h2>${q.q}</h2>
+  ${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join("")}<p id="ex" class="mute"></p><button class="btn hide" id="nx">${qi==QUIZ.length-1?"Lihat skor":"Soal berikutnya"}</button></div>`;
+  $$(".opt").forEach(b=>b.onclick=()=>{
+    const j=+b.dataset.j;if(j===q.a)score++;
+    $$(".opt").forEach((x,n)=>{x.disabled=true;if(n===q.a)x.classList.add("right");else if(n===j)x.classList.add("wrong")});
+    $("#ex").textContent=(j===q.a?"Benar. ":"Belum tepat. ")+q.e;$("#nx").classList.remove("hide");
+  });
+  $("#nx").onclick=()=>{qi++;renderQ()};
+}
+</script>
+</body>
+</html>
